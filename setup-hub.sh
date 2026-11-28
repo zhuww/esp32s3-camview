@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # 一键：重启 hub（加载 screen-relay 转发器 + cameras ACL）+ 把 esp32s3-screen 设备类型改成 screen
 # 在主机上运行（需要 sudo 重启 systemd 服务）：
-#   bash /home/zhuww/work/ESP-32-Projects/boards/esp32s3-screen/setup-hub.sh
+#   bash /home/zhuww/work/ESP-32-Projects/boards/esp32s3-camview/setup-hub.sh
 # 设备已由 agent 提前注册（type=generic，MQTT 密码已写进 src/secrets.h），
 # 这里只做两件事：重启 hub + 把 type 改成 screen。
 set -euo pipefail
@@ -41,4 +41,4 @@ else:
     print(json.dumps(r, ensure_ascii=False, indent=2))
 "
 echo "==> 完成。现在可以烧录固件了（先确保串口可见）："
-echo "    pio run -d boards/esp32s3-screen -t upload --upload-port /dev/ttyUSB0"
+echo "    pio run -d boards/esp32s3-camview -t upload --upload-port /dev/ttyUSB0"

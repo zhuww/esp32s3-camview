@@ -15,22 +15,22 @@
 
 ```bash
 # 编译（首次下载平台+工具链，需联网）
-pio run -d boards/esp32s3-screen
+pio run -d boards/esp32s3-camview
 
 # 烧录（先填好 src/secrets.h 的 MQTT_PASSWORD）
-pio run -d boards/esp32s3-screen -t upload --upload-port /dev/ttyUSB0
+pio run -d boards/esp32s3-camview -t upload --upload-port /dev/ttyUSB0
 
 # 监视串口
-pio device monitor -d boards/esp32s3-screen
+pio device monitor -d boards/esp32s3-camview
 ```
 
 直接 esptool（等价）：
 ```bash
 esptool.py --chip esp32s3 --port /dev/ttyUSB0 --baud 115200 \
-  write_flash 0x0 .pio/build/esp32s3-screen/bootloader.bin \
-              0x8000 .pio/build/esp32s3-screen/partition-table.bin \
-              0xe000 .pio/build/esp32s3-screen/boot_app0.bin \
-              0x10000 .pio/build/esp32s3-screen/firmware.bin
+  write_flash 0x0 .pio/build/esp32s3-camview/bootloader.bin \
+              0x8000 .pio/build/esp32s3-camview/partition-table.bin \
+              0xe000 .pio/build/esp32s3-camview/boot_app0.bin \
+              0x10000 .pio/build/esp32s3-camview/firmware.bin
 ```
 
 ## hub 侧改动（已改，需 `sudo systemctl restart mqtt-hub` 生效）
