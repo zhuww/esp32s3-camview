@@ -1,0 +1,8 @@
+.pio/
+.pio-home/
+.vscode/
+*.bak
+*.orig
+
+# 真实凭据不入库，模板见 src/secrets.h.example
+src/secrets.h
